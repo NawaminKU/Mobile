@@ -1,0 +1,34 @@
+// 01418342 ปฏิบัติการที่ 2 ส่วน ข — อัปเดตรายการโดยไม่แก้ของเดิม
+//
+// ฟังก์ชันในไฟล์นี้มีรูปแบบเดียวกับการอัปเดต state ใน React ซึ่งจะได้ใช้ตั้งแต่สัปดาห์ที่ 4
+// React รู้ว่าข้อมูลเปลี่ยนก็ต่อเมื่อได้อาร์เรย์หรือออบเจกต์ตัวใหม่ ถ้าแก้ตัวเดิม หน้าจอจะไม่เปลี่ยน
+//
+// งานแต่ละชิ้นในรายการหน้าตาแบบนี้   { id: 1, title: 'ซื้อนม', done: false }
+//
+// กฎสองข้อเดิมยังใช้กับไฟล์นี้
+//   1. ห้ามแก้อาร์เรย์หรือออบเจกต์ที่รับเข้ามา
+//   2. เปรียบเทียบค่าด้วยตัวดำเนินการที่ไม่แปลงชนิดข้อมูลให้อัตโนมัติ
+// ชื่อของแต่ละเทสต์ใน  npm run check  คือโจทย์ละเอียดของข้อนั้น
+
+// ข1. คืนรายการใหม่ที่มีงานชื่อ title ต่อท้าย
+export function addTodo(list, title) {
+    const newId = list.length > 0 ? Math.max(...list.map(t => t.id)) + 1 : 1;
+    return [...list, { id: newId, title, done: false }];
+}
+
+// ข2. คืนรายการใหม่ที่ไม่มีงาน id นี้
+export function removeTodo(list, id) {
+    return list.filter(todo => todo.id !== id);
+}
+
+// ข3. คืนรายการใหม่ที่สลับสถานะ done ของงาน id นี้
+export function toggleDone(list, id) {
+    return list.map(todo =>
+        todo.id === id ? { ...todo, done: !todo.done } : todo
+    );
+}
+
+// ข4. คืนอาร์เรย์ของชื่องานที่ยังไม่เสร็จ
+export function pendingTitles(list) {
+    return list.filter(todo => !todo.done).map(todo => todo.title);
+}
